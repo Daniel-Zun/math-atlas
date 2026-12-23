@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数学星图 | 考研数学知识站</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07111f; --panel:#101e31; --line:#29425a; --ink:#eaf6ff; --muted:#a9bed0; --cyan:#67e8f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"PingFang SC",sans-serif; color:var(--ink); background:radial-gradient(circle at 80% 0%,#17365a 0,transparent 38%),linear-gradient(145deg,#07111f,#0a1729 70%,#101b33); min-height:100vh; }
+    Button,input,textarea { font:inherit; }
+    Button { cursor:pointer; }
+    .shell { max-width:1180px; margin:auto; padding:36px 24px 64px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+    .brand { letter-spacing:.2em; font-size:12px; color:var(--cyan); font-weight:750; }
+    .status { font-size:12px; color:var(--muted); }
+    .hero { padding:56px 0 36px; max-width:760px; }
+    .eyebrow { color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.18em; }
+    H1 { font-size:clamp(38px,6vw,64px); line-height:1.12; margin:16px 0; letter-spacing:-.04em; }
+    .hero p { color:var(--muted); line-height:1.8; max-width:620px; }
+    .grid { display:grid; grid-template-columns:minmax(260px,340px) 1fr; gap:20px; align-items:start; }
+    .panel { background:rgba(16,30,49,.88); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 20px 60px #0005; }
+    h2 { margin:0 0 10px; font-size:20px; }
+    .hint { color:var(--muted); font-size:13px; line-height:1.65; }
+    label { display:block; margin:16px 0 7px; font-size:13px; font-weight:650; color:#d7e8f4; }
+    input,textarea { width:100%; background:#091728; color:var(--ink); border:1px solid #34516a; border-radius:10px; padding:11px 12px; outline:none; }
+    input:focus,textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 3px #67e8f922; }
+    textarea { resize:vertical; min-height:84px; line-height:1.6; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .btn { border:1px solid #42617b; border-radius:10px; padding:10px 15px; color:var(--ink); background:#193048; }
+    .btn:hover { border-color:var(--cyan); }
+    .primary { background:var(--cyan); color:#062031; border-color:var(--cyan); font-weight:750; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:20px 0; }
+    .toolbar input { flex:1 1 220px; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 20px; }
+    .chip { border:1px solid #34516a; background:#0a1a2b; color:#c3d8e7; padding:7px 12px; border-radius:99px; }
+    .chip.active { color:#082332; background:var(--cyan); border-color:var(--cyan); }
+    .cards { display:grid; gap:12px; }
+    .card { background:#0a1a2b; border:1px solid #29445c; border-radius:15px; padding:20px; }
+    .card h3 { margin:7px 0 14px; font-size:20px; }
+    .tag { color:var(--cyan); font-size:12px; letter-spacing:.08em; }
+    .field { margin:12px 0; color:#e1edf5; white-space:pre-wrap; line-height:1.7; overflow-wrap:anywhere; }
+    .field > strong { display:block; color:var(--muted); font-size:12px; margin-bottom:3px; }
+    .empty { padding:36px 20px; border:1px dashed #42617b; border-radius:15px; text-align:center; color:var(--muted); line-height:1.8; }
+    footer { padding-top:30px; color:var(--muted); font-size:12px; line-height:1.7; }
+    @media(max-width:760px) { .grid { grid-template-columns:1fr; } .hero { padding:38px 0 24px; } .shell { padding:24px 16px 48px; } }
+  </style>
+<script>window.MathJax = {tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script><script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script></head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand">MATH / ATLAS</div><div class="status">个人知识站 · 本地原型</div></header>
+    <section class="hero">
+      <div class="eyebrow">EXPLORE · CONNECT · UNDERSTAND</div>
+      <h1>把思考，连成星图。</h1>
+      <p>按知识点整理考研数学。从一个概念出发，记录自己的理解、典型题目与不同解法，让每次复习都有迹可循。</p>
+    </section>
+    <div class="grid">
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">建立一个知识点</h2>
+        <p class="hint">先写一条笔记。分类可自由输入，不预设考频。</p>
+        <form id="entryForm">
+          <input type="hidden" id="entryId">
+          <label for="category">分类</label>
+          <input id="category" list="categories" placeholder="例如：高等数学 / 极限" required>
+          <datalist id="categories"><option value="高等数学"><option value="线性代数"><option value="概率论与数理统计"></datalist>
+          <label for="topic">知识点</label>
+          <input id="topic" placeholder="例如：函数极限" required>
+          <label for="thought">我的思考</label>
+          <textarea id="thought" placeholder="用自己的话记录理解、疑问或易错点"></textarea>
+          <label for="example">题目与线索</label>
+          <textarea id="example" placeholder="记录题目、出处或题型线索"></textarea>
+          <label for="methods">解题方法</label>
+          <textarea id="methods" placeholder="记录一种或多种思路；写下适用条件"></textarea>
+          <div class="actions"><button class="btn primary" type="submit">保存知识点</button><button class="btn" type="button" id="reset">清空表单</button></div>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="libraryTitle">
+        <h2 id="libraryTitle">知识点星图</h2>
+        <p class="hint" id="count">按分类浏览自己的笔记</p>
+        <div class="toolbar"><input id="search" type="search" aria-label="搜索知识点" placeholder="搜索知识点、思考或方法"></div>
+        <div class="chips" id="filters" aria-label="分类筛选"></div>
+        <div class="cards" id="cards"></div>
+      </section>
+    </div>
+    <footer>
+      <p>笔记保存在当前浏览器的本地存储中，不会自动同步到 GitHub。清除浏览器数据可能删除笔记；建议定期导出备份。</p>
+      <div class="actions"><button class="btn" type="button" id="export">导出备份</button><label class="btn" for="import" style="margin:0">导入备份</label><input type="file" id="import" accept="application/json,.json" hidden></div>
+    </footer>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const KEY = "math-atlas-notes-v1";
+    let entries = [];
+    let filter = "全部";
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Array.isArray(saved)) entries = saved;
+    } catch (error) { alert("无法读取本地笔记，请检查浏览器存储。"); }
+    function persist(next) {
+      try { localStorage.setItem(KEY, JSON.stringify(next)); entries = next; return true; }
+      catch (error) { alert("保存失败。请检查浏览器存储空间或权限。"); return false; }
+    }
+    function element(tag, className, value) {
+      const item = document.createElement(tag);
+      if (className) item.className = className;
+      if (value !== undefined) item.textContent = value;
+      return item;
+    }
+    function clearForm() {
+      HTMLFormElement.prototype.reset.call($("entryForm"));
+      $("entryId").value = "";
+      $("formTitle").textContent = "建立一个知识点";
+    }
+    function editEntry(entry) {
+      ["entryId","category","topic","thought","example","methods"].forEach(key => {
+        $(key).value = key === "entryId" ? entry.id : (entry[key] || "");
+      });
+      $("formTitle").textContent = "编辑知识点";
+      $("entryForm").scrollIntoView({behavior:"smooth", block:"start"});
+      $("topic").focus();
+    }
+    function rich(value) { const box = document.createElement("div"); if (!window.marked) { box.textContent = value; return box; } const formulas = []; const safe = value.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, m => "MATHPLACEHOLDER" + (formulas.push(m)-1) + "END").replace(/</g,"&lt;").replace(/>/g,"&gt;"); const t = document.createElement("template"); t.innerHTML = marked.parse(safe); t.content.querySelectorAll("*").forEach(el => { if (["IMG","IFRAME","SCRIPT","STYLE","OBJECT"].includes(el.tagName)) { el.remove(); return; } [...el.attributes].forEach(a => { if (a.name !== "href" && a.name !== "title") el.removeAttribute(a.name); }); if (el.tagName === "A" && !/^https?:\/\//i.test(el.getAttribute("href") || "")) el.removeAttribute("href"); }); const w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT); const nodes = []; while (w.nextNode()) nodes.push(w.currentNode); nodes.forEach(n => { n.textContent = n.textContent.replace(/MATHPLACEHOLDER(\d+)END/g, (_, i) => formulas[+i] || ""); }); box.append(t.content); requestAnimationFrame(() => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(() => {}); }); return box; } function render() {
+      const categories = ["全部", ...new Set(entries.map(entry => entry.category))];
+      if (!categories.includes(filter)) filter = "全部";
+      $("filters").replaceChildren();
+      categories.forEach(category => {
+        const button = element("button", "chip" + (category === filter ? " active" : ""), category);
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(category === filter));
+        button.addEventListener("click", () => { filter = category; render(); });
+        $("filters").append(button);
+      });
+      const query = $("search").value.trim().toLowerCase();
+      const visible = entries.filter(entry => (filter === "全部" || entry.category === filter) && [entry.category, entry.topic, entry.thought, entry.example, entry.methods].join(" ").toLowerCase().includes(query));
+      $("count").textContent = "共 " + entries.length + " 个知识点 · 当前显示 " + visible.length + " 个";
+      $("cards").replaceChildren();
+      if (!visible.length) {
+        $("cards").append(element("div", "empty", entries.length ? "没有找到匹配的知识点。" : "这里还没有笔记。先从左侧写下第一个知识点。"));
+      }
+      visible.forEach(entry => {
+        const card = element("article", "card");
+        card.append(element("div", "tag", entry.category), element("h3", "", entry.topic));
+        [["我的思考",entry.thought],["题目与线索",entry.example],["解题方法",entry.methods]].forEach(([label,value]) => {
+          if (!value) return;
+          const field = element("div", "field");
+          field.append(element("strong", "", label), rich(value));
+          card.append(field);
+        });
+        const actions = element("div", "actions");
+        const edit = element("button", "btn", "编辑");
+        edit.type = "button";
+        edit.addEventListener("click", () => editEntry(entry));
+        const remove = element("button", "btn", "删除");
+        remove.type = "button";
+        remove.addEventListener("click", () => {
+          if (confirm("删除“" + entry.topic + "”？建议先导出备份。") && persist(entries.filter(item => item.id !== entry.id))) {
+            if ($("entryId").value === entry.id) clearForm();
+            render();
+          }
+        });
+        actions.append(edit, remove);
+        card.append(actions);
+        $("cards").append(card);
+      });
+    }
+    $("entryForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const id = $("entryId").value || Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+      const entry = {id, category:$("category").value.trim(), topic:$("topic").value.trim(), thought:$("thought").value.trim(), example:$("example").value.trim(), methods:$("methods").value.trim()};
+      if (!entry.category || !entry.topic) { alert("请填写分类和知识点。"); return; }
+      const next = entries.some(item => item.id === id) ? entries.map(item => item.id === id ? entry : item) : [entry, ...entries];
+      if (persist(next)) { filter = "全部"; $("search").value = ""; clearForm(); render(); }
+    });
+    $("reset").addEventListener("click", clearForm);
+    $("search").addEventListener("input", render);
+    $("export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(entries, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const link = element("a");
+      link.href = url;
+      link.download = "math-atlas-backup.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    $("import").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const incoming = JSON.parse(await file.text());
+        if (!Array.isArray(incoming) || incoming.some(item => !item || typeof item.id !== "string" || typeof item.category !== "string" || typeof item.topic !== "string")) throw new Error("格式不正确");
+        const seen = new Set(entries.map(item => item.id));
+        const additions = [];
+        incoming.forEach(item => {
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            additions.push({id:item.id, category:item.category, topic:item.topic, thought:String(item.thought || ""), example:String(item.example || ""), methods:String(item.methods || "")});
+          }
+        });
+        if (persist([...entries, ...additions])) { filter = "全部"; render(); alert("导入 " + additions.length + " 条；相同 ID 的笔记保留本地版本。"); }
+      } catch (error) { alert("导入失败：请选择本网站导出的 JSON 备份。"); }
+      event.target.value = "";
+    });
+    render();
+  </script>
+</body>
+</html>
